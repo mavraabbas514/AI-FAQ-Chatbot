@@ -1,0 +1,42 @@
+[
+    {
+        "question": "What is Python?",
+        "answer": "Python is a high-level, interpreted programming language known for its simple syntax and readability."
+    },
+    {
+        "question": "What is Artificial Intelligence?",
+        "answer": "Artificial Intelligence, or AI, is the simulation of human intelligence in machines that can learn, reason, and solve problems."
+    },
+    {
+        "question": "What is Machine Learning?",
+        "answer": "Machine Learning is a branch of AI that allows computers to learn from data and improve their performance without being explicitly programmed."
+    },
+    {
+        "question": "What is Natural Language Processing?",
+        "answer": "Natural Language Processing, or NLP, is a field of AI that enables computers to understand, interpret, and process human language."
+    },
+    {
+        "question": "What is Flask?",
+        "answer": "Flask is a lightweight Python web framework used to build web applications and APIs."
+    },
+    {
+        "question": "What is HTML?",
+        "answer": "HTML stands for HyperText Markup Language. It is used to create the structure of web pages."
+    },
+    {
+        "question": "What is CSS?",
+        "answer": "CSS stands for Cascading Style Sheets. It is used to style and design web pages."
+    },
+    {
+        "question": "What is JavaScript?",
+        "answer": "JavaScript is a programming language used to make web pages interactive and dynamic."
+    },
+    {
+        "question": "What is GitHub?",
+        "answer": "GitHub is a platform used to store, manage, and collaborate on software projects using Git."
+    },
+    {
+        "question": "What is an API?",
+        "answer": "An API, or Application Programming Interface, allows different software applications to communicate with each other."
+    }
+]
