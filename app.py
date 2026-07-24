@@ -33,35 +33,31 @@ def ask():
             "answer": "Please ask me a question."
         })
 
-    # Topic-based matching
-    topic_keywords = {
-        0: ["python", "programming language"],
-        1: ["artificial intelligence", "what is ai", "ai"],
-        2: ["machine learning", "ml"],
-        3: ["natural language processing", "nlp"],
-        4: ["flask", "python web framework"],
-        5: ["html", "hypertext markup language"],
-        6: ["css", "cascading style sheets"],
-        7: ["javascript", "js"],
-        8: ["github", "git hub"],
-        9: ["api", "application programming interface"]
-    }
+    # Convert the user's question into a TF-IDF vector
+    user_vector = vectorizer.transform([user_question])
 
-    # Match a specific topic
-    for index, keywords in topic_keywords.items():
-        for keyword in keywords:
-            if keyword in user_question:
-                return jsonify({
-                    "answer": answers[index]
-                })
+    # Calculate cosine similarity with all FAQ questions
+    similarity_scores = cosine_similarity(
+        user_vector,
+        question_vectors
+    )
 
-    # If no supported topic is found
-    return jsonify({
-        "answer": (
+    # Find the highest similarity score
+    best_match_index = similarity_scores.argmax()
+    best_score = similarity_scores[0][best_match_index]
+
+    # Reject unrelated questions
+    if best_score < 0.35:
+        answer = (
             "Sorry, I don't have an answer for that question. "
             "I can answer questions about Python, AI, Machine Learning, "
             "NLP, Flask, HTML, CSS, JavaScript, GitHub, and APIs."
         )
+    else:
+        answer = answers[best_match_index]
+
+    return jsonify({
+        "answer": answer
     })
 
 
